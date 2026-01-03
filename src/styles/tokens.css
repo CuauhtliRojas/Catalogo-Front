@@ -1,0 +1,211 @@
+﻿/* ========== DS-01 TOKENS ==========
+   Este archivo simula "Figma Local Variables"
+   - Colección: Primitives (Paleta)
+   - Colección: Semantic (Alias, Dark/Light)
+=================================== */
+
+:root {
+  /* ---------
+    Figma: Local Variables -> Primitives -> + Color
+    Grupo Neutral (Iron)
+    Acción simulada:
+      1) Click "+ Color"
+      2) Nombre: neutral/0
+      3) Pegar HEX: #FFFFFF
+  --------- */
+  --neutral-0: #ffffff;
+  --neutral-50: #f8f9fa;
+  --neutral-100: #e1e4e8;
+  --neutral-200: #c9ced6;
+  --neutral-300: #9ea7b5;
+  --neutral-400: #758195;
+  --neutral-500: #586376;
+  --neutral-600: #3f4756;
+  --neutral-700: #2d333e;
+  --neutral-800: #1c2026;
+  --neutral-850: #171a1f;
+  --neutral-900: #131519;
+  --neutral-950: #0a0b0d;
+
+  /* ---------
+    Figma: Primitives -> Grupo Brand (Timber)
+  --------- */
+  --brand-50: #fef7ec;
+  --brand-100: #fdebc8;
+  --brand-200: #fbd68d;
+  --brand-300: #f9c058;
+  --brand-400: #f4a623;
+  --brand-500: #d98912;
+  --brand-600: #b0680a;
+  --brand-700: #8c4e0b;
+  --brand-800: #6b3a0f;
+  --brand-900: #4a280d;
+
+  /* ---------
+    Figma: Primitives -> Functional (Status)
+  --------- */
+  --success-500: #10b981;
+  --warning-500: #f59e0b;
+  --danger-500: #ef4444;
+  --info-500: #3b82f6;
+
+  /* ---------
+    DS-01 Shape tokens
+  --------- */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+    /* ---------
+    DS-02 Grid + Layout Rules (constantes)
+    Equivalente a: Frame Desktop 1440x900 + Grid 12 cols (stretch)
+    Margin 32px, Gutter 24px
+  --------- */
+  --frame-desktop-w: 1440px;
+  --frame-desktop-h: 900px;
+
+  --grid-columns: 12;
+  --grid-margin: 32px;
+  --grid-gutter: 24px;
+
+  /* The Workbench: layout measures */
+  --layout-sidebar-w: 280px;
+  --layout-sidebar-collapsed-w: 80px;
+  --layout-topbar-h: 64px;
+  --layout-drawer-w: 420px;
+
+}
+
+/* =========================
+   Semantic collection (Alias)
+   Figma: Local Variables -> New Collection "Semantic"
+   Acción simulada:
+     1) Crear variable semántica bg/app
+     2) En Dark Mode: alias -> neutral/950
+     3) En Light Mode: alias -> neutral/50
+========================= */
+
+/* Dark mode (prioridad para Maderoso) */
+:root[data-theme="dark"] {
+  --bg-app: var(--neutral-950);
+  --bg-surface-1: var(--neutral-800);
+  --bg-surface-2: var(--neutral-700);
+
+  --text-primary: var(--neutral-50);
+  --text-secondary: var(--neutral-300);
+  --text-muted: var(--neutral-500);
+  --text-brand: var(--brand-400);
+
+  --action-primary: var(--brand-500);
+  --action-primary-fg: var(--neutral-950);
+  --action-secondary: var(--neutral-700);
+
+  --border-subtle: var(--neutral-800);
+  --border-default: var(--neutral-600);
+  --border-focus: var(--brand-500);
+
+  --status-success: var(--success-500);
+  --status-warning: var(--warning-500);
+  --status-danger: var(--danger-500);
+  --status-info: var(--info-500);
+
+  /* Elevations en dark */
+  --shadow-elevation-1: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-elevation-2: 0 10px 15px rgba(0, 0, 0, 0.5);
+  --shadow-elevation-3: 0 20px 25px rgba(0, 0, 0, 0.6);
+
+    /* DS-03 semantic helpers (Dark) */
+  --input-bg: var(--neutral-900);
+  --input-bg-focus: var(--neutral-800);
+  --input-border: var(--neutral-600);
+  --input-border-focus: var(--brand-500);
+  --input-border-error: var(--danger-500);
+
+  --segmented-bg: var(--neutral-800);
+  --segmented-active-bg: var(--neutral-600);
+
+  --tooltip-bg: var(--neutral-950);
+  --tooltip-border: var(--neutral-700);
+  --tooltip-text: var(--neutral-200);
+
+  /* Chips (20% tint) */
+  --chip-todo-bg: var(--neutral-700);
+  --chip-info-bg: rgba(59, 130, 246, 0.2);
+  --chip-success-bg: rgba(16, 185, 129, 0.2);
+  --chip-warning-bg: rgba(245, 158, 11, 0.2);
+  --chip-danger-bg: rgba(239, 68, 68, 0.2);
+
+  /* Priority chips */
+  --priority-high-bg: rgba(239, 68, 68, 0.2);
+  --priority-medium-bg: rgba(245, 158, 11, 0.2);
+  --priority-low-bg: rgba(117, 129, 149, 0.25);
+
+  --shadow-elevation-1: 0 4px 6px rgba(0,0,0,0.4), inset 0 0 0 1px var(--neutral-700);
+  --shadow-elevation-2: 0 10px 15px rgba(0,0,0,0.5), inset 0 0 0 1px var(--neutral-600);
+  --shadow-elevation-3: 0 20px 25px rgba(0,0,0,0.6);
+}
+
+/* Light mode */
+:root[data-theme="light"] {
+  --bg-app: var(--neutral-50);
+  --bg-surface-1: var(--neutral-0);
+  --bg-surface-2: var(--neutral-100);
+
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-500);
+  --text-muted: var(--neutral-400);
+  --text-brand: var(--brand-600);
+
+  --action-primary: var(--brand-600);
+  --action-primary-fg: var(--neutral-0);
+  --action-secondary: var(--neutral-200);
+
+  --border-subtle: var(--neutral-200);
+  --border-default: var(--neutral-300);
+  --border-focus: var(--brand-500);
+
+  --status-success: var(--success-500);
+  --status-warning: var(--warning-500);
+  --status-danger: var(--danger-500);
+  --status-info: var(--info-500);
+
+  /* Elevations en light */
+  --shadow-elevation-1: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-elevation-2: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-elevation-3: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+    /* DS-03 semantic helpers (Light) */
+  --input-bg: var(--neutral-0);
+  --input-bg-focus: var(--neutral-50);
+  --input-border: var(--neutral-300);
+  --input-border-focus: var(--brand-500);
+  --input-border-error: var(--danger-500);
+
+  --segmented-bg: var(--neutral-100);
+  --segmented-active-bg: var(--neutral-0);
+
+  --tooltip-bg: var(--neutral-900);
+  --tooltip-border: var(--neutral-300);
+  --tooltip-text: var(--neutral-50);
+
+  --chip-todo-bg: var(--neutral-200);
+  --chip-info-bg: rgba(59, 130, 246, 0.12);
+  --chip-success-bg: rgba(16, 185, 129, 0.12);
+  --chip-warning-bg: rgba(245, 158, 11, 0.12);
+  --chip-danger-bg: rgba(239, 68, 68, 0.12);
+
+  --priority-high-bg: rgba(239, 68, 68, 0.12);
+  --priority-medium-bg: rgba(245, 158, 11, 0.12);
+  --priority-low-bg: rgba(117, 129, 149, 0.12);
+
+  --shadow-elevation-1: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-elevation-2: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-elevation-3: 0 10px 15px rgba(0,0,0,0.1);
+}
