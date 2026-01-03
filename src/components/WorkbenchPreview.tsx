@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 
+// Catalogo: preview de layout/base grid. Uso: import WorkbenchPreview from "src/components/WorkbenchPreview";
 type Variant = "standard" | "detailed" | "focus";
 
 export default function WorkbenchPreview(props: {

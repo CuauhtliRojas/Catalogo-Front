@@ -6,6 +6,7 @@ import Button from "../ds03/Button";
 
 type Size = "sm" | "md";
 
+// Catalogo: modal base. Uso: import { BaseModal } from "src/components/ds05";
 export default function BaseModal(props: {
   open: boolean;
   onClose: () => void;
@@ -39,6 +40,7 @@ export default function BaseModal(props: {
 
   useEffect(() => {
     if (!open) return;
+    // Escape should always close modals for keyboard users.
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -48,6 +50,7 @@ export default function BaseModal(props: {
 
   if (!open) return null;
 
+  // Width tokens align with catalog sizes (400/600).
   const w = size === "md" ? "w-[600px]" : "w-[400px]";
 
   return (

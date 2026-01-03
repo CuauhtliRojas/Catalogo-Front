@@ -1,6 +1,7 @@
 import { cn } from "../../lib/cn";
 import Icon from "./Icon";
 
+// Catalogo: campo de busqueda para topbars o filtros. Uso: import { DSSearchField } from "src/components/ds03";
 export default function SearchField(props: {
   placeholder?: string;
   badgeText?: string; // Ctrl+K / ⌘K

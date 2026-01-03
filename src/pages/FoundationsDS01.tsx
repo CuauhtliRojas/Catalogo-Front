@@ -33,7 +33,9 @@ import {
   DSProgressBar,
 } from "../components/ds03";
 
+// Catalog page: tokens, layout rules, and component demos with stable anchor ids.
 /* ===== DS-01 (igual que antes) ===== */
+// Keep token keys aligned with CSS variables; these arrays drive the swatch lists.
 const primitivesNeutral = [
   ["neutral/0", "var(--neutral-0)"],
   ["neutral/50", "var(--neutral-50)"],
@@ -91,6 +93,7 @@ const semantic = [
 
 export default function FoundationsDS01() {
   /* ===== DS-02 controls ===== */
+  // Demo-only toggles for the grid overlay and template preview.
   const [variant, setVariant] = useState<"standard" | "detailed" | "focus">("standard");
   const [showGrid, setShowGrid] = useState(true);
   const [showZones, setShowZones] = useState(true);
@@ -117,6 +120,7 @@ export default function FoundationsDS01() {
       <main className="mx-auto max-w-6xl px-ds-24 py-ds-24">
         <div className="grid gap-ds-24">
           {/* ===== CATALOGO ===== */}
+          {/* Catalog anchors must match the Section ids below. */}
           <Catalog
             title="Catálogo (inicio)"
             items={[

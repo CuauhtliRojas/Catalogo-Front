@@ -2,6 +2,8 @@ import { cn } from "../../lib/cn";
 import Icon from "./Icon";
 import type { Tone } from "./status";
 
+// Catalogo: pill semantico para estado/prioridad. Uso: import { StatusPill } from "src/components/ds06";
+// Map tone to tokenized background + text color.
 function toneToClasses(tone: Tone) {
   switch (tone) {
     case "success":
@@ -27,6 +29,7 @@ export default function StatusPill(props: {
 }) {
   const { label, tone, icon, size = "md" } = props;
 
+  // Size variants keep pills consistent across dense vs default UIs.
   const pad = size === "sm" ? "px-ds-12 py-[4px]" : "px-ds-12 py-[6px]";
   const text = size === "sm" ? "text-[11px]" : "text-caption";
 

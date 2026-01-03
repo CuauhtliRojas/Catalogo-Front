@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { cn } from "../../lib/cn";
 import Button from "../ds03/Button";
 
+// Catalogo: modal de alta rapida. Uso: import { QuickAddModal } from "src/components/ds05";
 type Token = { text: string; className?: string };
 
 type Variant = "date" | "project" | "mention" | "priority";

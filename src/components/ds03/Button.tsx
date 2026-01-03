@@ -13,6 +13,7 @@ export type DSButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   forceState?: ForceState; // solo para el Catálogo DS (simular hover/pressed)
 };
 
+// Catalogo: boton base. Uso: import { DSButton } from "src/components/ds03";
 export default function Button({
   variant = "primary",
   size = "md",

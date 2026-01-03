@@ -1,4 +1,6 @@
+// Catalogo: set de iconos. Uso: import { DSIcon } from "src/components/ds06";
 type IconName =
+  // Keep this list in sync with the switch below.
   // Navigation & System
   | "search"
   | "bell"

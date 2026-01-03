@@ -1,3 +1,4 @@
+// Catalogo: muestra un token (nombre + valor). Uso: import Swatch from "src/components/Swatch";
 type SwatchProps = {
   name: string;
   value: string; // puede ser HEX o var(--token)

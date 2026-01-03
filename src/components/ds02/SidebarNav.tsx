@@ -1,6 +1,7 @@
 import Icon from "../ds06/Icon";
 import { cn } from "../../lib/cn";
 
+// Catalogo: sidebar base para layouts con navegacion primaria. Uso: import SidebarNav from "src/components/ds02/SidebarNav";
 type SidebarKey = "inbox" | "today" | "upcoming" | "tasks";
 
 type SidebarItem = {
@@ -9,6 +10,7 @@ type SidebarItem = {
   icon: "inbox" | "calendar" | "timeline" | "list";
 };
 
+// Navigation model for the sidebar; keep keys stable for active state.
 const items: SidebarItem[] = [
   { key: "inbox", label: "Inbox", icon: "inbox" },
   { key: "today", label: "Today", icon: "calendar" },
@@ -41,6 +43,7 @@ export default function SidebarNav(props: {
           "text-body-sm text-text-secondary hover:text-text-primary"
         )}
       >
+        {/* Placeholder for org/workspace switcher. */}
         <span>Workspace</span>
         <Icon name="chevron-down" size={16} className="text-text-muted" />
       </button>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+// Catalogo: bloque de guia con pasos Figma + frontend. Uso: import BuildInfo from "src/components/BuildInfo";
 export default function BuildInfo(props: {
   title?: string;
   figmaSteps: string[];

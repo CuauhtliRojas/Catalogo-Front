@@ -1,5 +1,6 @@
 import { cn } from "../../lib/cn";
 
+// Catalogo: barra de progreso. Uso: import { DSProgressBar } from "src/components/ds03";
 type ProgressBarProps = {
   value: number;
   showLabel?: boolean;

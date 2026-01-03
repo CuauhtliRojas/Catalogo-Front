@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
+// Catalogo: tooltip para micro-ayuda. Uso: import { DSTooltip } from "src/components/ds03";
 export default function Tooltip(props: {
   content: string;
   children: ReactNode;

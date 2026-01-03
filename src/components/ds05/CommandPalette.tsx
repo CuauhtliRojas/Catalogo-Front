@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { cn } from "../../lib/cn";
 import Icon from "../ds03/Icon";
 
+// Catalogo: command palette (Ctrl+K). Uso: import { CommandPalette } from "src/components/ds05";
 type Item = {
   label: string;
   description?: string;
@@ -18,6 +19,7 @@ export default function CommandPalette(props: {
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
 
+  // Fast filter across label + description for quick recall.
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return items;
@@ -41,7 +43,7 @@ export default function CommandPalette(props: {
       }
       if (e.key === "Enter") {
         e.preventDefault();
-        // placeholder: aquí disparas navegación/acción
+        // Placeholder: wire this to navigation or command execution.
         onClose();
       }
     };
@@ -54,6 +56,7 @@ export default function CommandPalette(props: {
 
   return (
     <div className="fixed inset-0 z-50">
+      {/* Scrim keeps focus on the command flow and closes on click. */}
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
 
       <div className="absolute left-1/2 top-[20%] -translate-x-1/2 w-[640px] max-w-[calc(100vw-48px)]">

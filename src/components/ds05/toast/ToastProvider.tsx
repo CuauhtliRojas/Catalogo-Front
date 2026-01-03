@@ -4,6 +4,7 @@ import Icon from "../../ds03/Icon";
 import IconButton from "../../ds03/IconButton";
 import Button from "../../ds03/Button";
 
+// Catalogo: provider global para toasts. Uso: envuelve App con ToastProvider y usa useToast().
 type Variant = "success" | "error" | "warning" | "info";
 
 type Toast = {
