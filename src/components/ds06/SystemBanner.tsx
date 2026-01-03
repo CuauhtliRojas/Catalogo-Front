@@ -1,48 +1,88 @@
-import { cn } from "../../lib/cn";
 import Icon from "./Icon";
+import Button from "../ds03/Button";
+import { cn } from "../../lib/cn";
+
+type Variant = "offline" | "syncing" | "error";
+
+type BannerCopy = {
+  tone: "warning" | "info" | "danger";
+  icon: "inbox" | "repeat" | "stop";
+  title: string;
+  subtitle: string;
+};
+
+const copy: Record<Variant, BannerCopy> = {
+  offline: {
+    tone: "warning",
+    icon: "inbox",
+    title: "Sin conexion",
+    subtitle: "No podemos sincronizar cambios. Revisa tu red.",
+  },
+  syncing: {
+    tone: "info",
+    icon: "repeat",
+    title: "Sincronizando",
+    subtitle: "Subiendo cambios pendientes. Puedes seguir trabajando.",
+  },
+  error: {
+    tone: "danger",
+    icon: "stop",
+    title: "Error de sincronizacion",
+    subtitle: "Ocurrio un problema al guardar. Intenta de nuevo.",
+  },
+};
 
 export default function SystemBanner(props: {
-  title: string;
-  subtitle?: string;
-  tone: "info" | "warning" | "danger";
-  icon: any;
-  actionLabel?: string;
-  onAction?: () => void;
+  variant: Variant;
+  onRetry?: () => void;
   onClose?: () => void;
 }) {
-  const { title, subtitle, tone, icon, actionLabel, onAction, onClose } = props;
+  const { variant, onRetry, onClose } = props;
+  const { tone, icon, title, subtitle } = copy[variant];
 
-  const bar =
-    tone === "danger" ? "bg-status-danger" :
-    tone === "warning" ? "bg-status-warning" :
-    "bg-status-info";
+  const barCls =
+    tone === "danger"
+      ? "bg-status-danger"
+      : tone === "warning"
+      ? "bg-status-warning"
+      : "bg-status-info";
 
   return (
-    <div className="relative overflow-hidden rounded-ds-md border border-neutral-700 bg-neutral-900 shadow-elevation-2">
-      <div className={cn("absolute left-0 top-0 h-full w-[4px]", bar)} />
-      <div className="flex items-start gap-ds-12 p-ds-16 pl-[16px]">
-        <div className="mt-[2px] text-neutral-400">
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-ds-md border border-neutral-700",
+        "bg-neutral-900 text-text-primary shadow-elevation-2"
+      )}
+      role="status"
+    >
+      <div className={cn("absolute left-0 top-0 h-full w-1", barCls)} />
+
+      <div className="flex items-start gap-ds-12 px-ds-16 py-ds-12">
+        <div className="mt-[2px] rounded-ds-md bg-surface-2 p-[6px] text-text-primary">
           <Icon name={icon} size={20} />
         </div>
 
-        <div className="min-w-0 flex-1">
+        <div className="flex-1">
           <div className="text-body-sm text-text-primary">{title}</div>
-          {subtitle ? <div className="mt-[2px] text-caption text-text-muted">{subtitle}</div> : null}
+          <div className="mt-ds-4 text-caption text-text-secondary">{subtitle}</div>
 
-          {actionLabel && onAction ? (
-            <button
-              type="button"
-              onClick={onAction}
-              className="mt-ds-12 text-body-sm text-brand-400 hover:brightness-110"
-            >
-              {actionLabel}
-            </button>
+          {variant === "error" && onRetry ? (
+            <div className="mt-ds-8">
+              <Button variant="ghost" onClick={onRetry}>
+                Reintentar
+              </Button>
+            </div>
           ) : null}
         </div>
 
         {onClose ? (
-          <button type="button" onClick={onClose} className="text-neutral-400 hover:text-text-primary">
-            <Icon name="close" size={20} />
+          <button
+            type="button"
+            className="rounded-ds-md border border-border-default bg-surface-2 p-[6px] text-text-secondary hover:text-text-primary"
+            onClick={onClose}
+            aria-label="Cerrar"
+          >
+            <Icon name="close" size={16} />
           </button>
         ) : null}
       </div>

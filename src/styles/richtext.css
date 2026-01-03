@@ -1,0 +1,37 @@
+.rt {
+  color: inherit;
+}
+
+.rt strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.rt a {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rt a:hover {
+  color: var(--text-brand);
+}
+
+.rt ul {
+  list-style: disc;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.rt li {
+  margin-top: 0.25rem;
+}
+
+.rt code {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.875em;
+  padding: 0.1rem 0.3rem;
+}

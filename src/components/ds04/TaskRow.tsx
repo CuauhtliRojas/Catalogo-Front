@@ -19,6 +19,10 @@ export default function TaskRow(props: {
   checked?: boolean;
   onCheckedChange?: (v: boolean) => void;
 
+  priority?: "P1" | "P2" | "P3" | "P4";
+  dependencyBlocked?: boolean;
+  isRecurring?: boolean;
+
   dueDate?: Date;
   subtasks?: { done: number; total: number };
   hasSubtasks?: boolean;      // boolean property
@@ -37,6 +41,9 @@ export default function TaskRow(props: {
     tags = [],
     checked = false,
     onCheckedChange,
+    priority,
+    dependencyBlocked = false,
+    isRecurring = false,
     dueDate,
     subtasks,
     hasSubtasks = true,
@@ -56,10 +63,21 @@ export default function TaskRow(props: {
   const baseBg = alternate ? "bg-neutral-900" : "bg-transparent";
 
   const stateCls = isSelected
-    ? "bg-brand-500/10 border-l-brand-500"
+    ? "bg-brand-500/10"
     : isHover
-    ? "bg-neutral-800 border-l-brand-500"
-    : "border-l-transparent";
+    ? "bg-neutral-800"
+    : "";
+
+  const priorityCls =
+    priority === "P1"
+      ? "border-l-status-danger"
+      : priority === "P2"
+      ? "border-l-status-warning"
+      : priority === "P3"
+      ? "border-l-status-info"
+      : priority === "P4"
+      ? "border-l-neutral-600"
+      : "border-l-transparent";
 
   const blockedCls = isBlocked ? "border-l-status-danger" : "";
   const completedCls = isCompleted ? "opacity-50" : "";
@@ -71,6 +89,7 @@ export default function TaskRow(props: {
         "border-l-2 border-border-subtle",
         baseBg,
         stateCls,
+        priorityCls,
         blockedCls,
         completedCls,
         "transition-[background-color,border-color,opacity]"
@@ -92,6 +111,12 @@ export default function TaskRow(props: {
 
         {showId && taskId ? (
           <span className="font-mono text-mono text-neutral-500">{taskId}</span>
+        ) : null}
+
+        {dependencyBlocked ? (
+          <span className="text-status-danger" title="Blocked: dependencia">
+            <Icon name="link-break" />
+          </span>
         ) : null}
 
         {isBlocked ? (
@@ -135,6 +160,7 @@ export default function TaskRow(props: {
         {dueText ? (
           <div className={cn("flex items-center gap-ds-8 text-body-sm", dueTone)}>
             <Icon name="calendar" />
+            {isRecurring ? <Icon name="repeat" className="text-text-muted" /> : null}
             <span>{dueText}</span>
           </div>
         ) : null}
