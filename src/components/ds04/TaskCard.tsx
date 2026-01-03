@@ -14,6 +14,8 @@ export default function TaskCard(props: {
   showId?: boolean;             // boolean property
   urgent?: boolean;             // priority dot (danger)
   tags?: TaskTag[];
+  variant?: "default" | "expanded";
+  customFields?: Array<{ k: string; v: string }>;
 
   showCoverImage?: boolean;     // boolean property
   coverLabel?: string;          // placeholder
@@ -32,6 +34,8 @@ export default function TaskCard(props: {
     showId = true,
     urgent = false,
     tags = [],
+    variant = "default",
+    customFields = [],
     showCoverImage = false,
     coverLabel = "Plano adjunto",
     attachments = 0,
@@ -45,6 +49,7 @@ export default function TaskCard(props: {
 
   const isHover = forceState === "hover";
   const isDragging = forceState === "dragging";
+  const visibleFields = variant === "expanded" ? customFields.slice(0, 6) : [];
 
   const stateCls = isDragging
     ? "border-brand-500 shadow-elevation-3 rotate-[2deg] cursor-grabbing"
@@ -106,6 +111,17 @@ export default function TaskCard(props: {
             <Chip key={i} kind="tag" tone={t.tone ?? "neutral"} label={t.label} />
           ))}
           {tags.length > 4 ? <span className="text-caption text-text-muted">+{tags.length - 4}</span> : null}
+        </div>
+      ) : null}
+
+      {visibleFields.length ? (
+        <div className="mt-ds-12 grid gap-ds-8 rounded-ds-sm border border-neutral-700 bg-surface-2 p-ds-12">
+          {visibleFields.map((field, i) => (
+            <div key={`${field.k}-${i}`} className="flex items-baseline justify-between gap-ds-12">
+              <span className="text-caption text-text-muted">{field.k}</span>
+              <span className="font-mono text-caption text-text-primary">{field.v}</span>
+            </div>
+          ))}
         </div>
       ) : null}
 

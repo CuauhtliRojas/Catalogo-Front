@@ -10,3 +10,7 @@ export { default as DSAvatar } from "./Avatar";
 export { default as DSSegmentedTabs } from "./SegmentedTabs";
 export { default as DSTooltip } from "./Tooltip";
 export { default as DSIcon } from "./Icon";
+export { default as DSRichTextEditor } from "./RichTextEditor";
+export { default as DSDateRangePicker } from "./DateRangePicker";
+export { default as DSMentionsInput } from "./MentionsInput";
+export { default as DSProgressBar } from "./ProgressBar";

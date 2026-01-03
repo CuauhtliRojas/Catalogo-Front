@@ -60,7 +60,7 @@ export default function CommandPalette(props: {
         <div className="overflow-hidden rounded-ds-lg border border-neutral-700 bg-surface-2 shadow-elevation-3">
           {/* Search */}
           <div className="flex items-center gap-ds-12 px-ds-16" style={{ height: "56px" }}>
-            <Icon name="search" size={22} className="text-neutral-400" />
+            <Icon name="search" size={20} className="text-neutral-400" />
             <input
               className={cn(
                 "w-full bg-transparent outline-none",

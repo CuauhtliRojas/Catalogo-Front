@@ -3,7 +3,21 @@ import { cn } from "../../lib/cn";
 type ChipKind = "status" | "priority" | "tag";
 type Status = "todo" | "in-progress" | "done" | "blocked";
 type Priority = "high" | "medium" | "low";
-type Tone = "neutral" | "brand" | "info" | "success" | "warning" | "danger";
+type Tone =
+  | "neutral"
+  | "brand"
+  | "info"
+  | "success"
+  | "warning"
+  | "danger"
+  | "tag-purple"
+  | "tag-cyan"
+  | "tag-pink"
+  | "tag-indigo"
+  | "tag-teal"
+  | "tag-sky"
+  | "tag-rose"
+  | "tag-mint";
 
 export default function Chip(props: {
   kind: ChipKind;
@@ -40,6 +54,22 @@ export default function Chip(props: {
       ? "bg-[var(--chip-warning-bg)] text-status-warning"
       : tone === "danger"
       ? "bg-[var(--chip-danger-bg)] text-status-danger"
+      : tone === "tag-purple"
+      ? "bg-[var(--tag-purple-bg)] text-[var(--tag-purple)]"
+      : tone === "tag-cyan"
+      ? "bg-[var(--tag-cyan-bg)] text-[var(--tag-cyan)]"
+      : tone === "tag-pink"
+      ? "bg-[var(--tag-pink-bg)] text-[var(--tag-pink)]"
+      : tone === "tag-indigo"
+      ? "bg-[var(--tag-indigo-bg)] text-[var(--tag-indigo)]"
+      : tone === "tag-teal"
+      ? "bg-[var(--tag-teal-bg)] text-[var(--tag-teal)]"
+      : tone === "tag-sky"
+      ? "bg-[var(--tag-sky-bg)] text-[var(--tag-sky)]"
+      : tone === "tag-rose"
+      ? "bg-[var(--tag-rose-bg)] text-[var(--tag-rose)]"
+      : tone === "tag-mint"
+      ? "bg-[var(--tag-mint-bg)] text-[var(--tag-mint)]"
       : "bg-surface-2 text-text-secondary";
 
   const cls = kind === "status" ? statusCls : kind === "priority" ? priorityCls : tagCls;

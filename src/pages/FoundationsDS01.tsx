@@ -6,12 +6,14 @@ import Catalog from "../components/Catalog";
 import WorkbenchPreview from "../components/WorkbenchPreview";
 import BuildInfo from "../components/BuildInfo";
 import Button from "../components/ds03/Button";
-import { DSIcon, StatusPill, TASK_STATUS, PRIORITY } from "../components/ds06";
+import { DSIcon, StatusPill, TASK_STATUS, PRIORITY, SystemBanner } from "../components/ds06";
 
-import { BaseModal, BaseDrawer, CommandPalette, useToast } from "../components/ds05";
+import { BaseModal, BaseDrawer, CommandPalette, useToast, QuickAddModal } from "../components/ds05";
 
 import { TaskRow, TaskCard, type TaskRowState, type TaskCardState } from "../components/ds04";
 
+import SidebarNav from "../components/ds02/SidebarNav";
+import SettingsShell from "../components/ds02/SettingsShell";
 
 import {
   DSButton,
@@ -25,6 +27,10 @@ import {
   DSAvatar,
   DSSegmentedTabs,
   DSTooltip,
+  DSRichTextEditor,
+  DSDateRangePicker,
+  DSMentionsInput,
+  DSProgressBar,
 } from "../components/ds03";
 
 /* ===== DS-01 (igual que antes) ===== */
@@ -124,6 +130,8 @@ export default function FoundationsDS01() {
               { label: "DS-02 · Frame Base & Grid", href: "#ds02-grid", hint: "1440×900, 12 cols stretch" },
               { label: "DS-02 · Layout Measures", href: "#ds02-measures", hint: "Workbench constants" },
               { label: "DS-02 · Templates Base", href: "#ds02-templates", hint: "Standard/Detailed/Focus" },
+              { label: "DS-02 · Sidebar Nav", href: "#ds02-sidebar", hint: "Workspace + items fijos" },
+              { label: "DS-02 · Settings Shell", href: "#ds02-settings", hint: "Nav 240px + content" },
 
               { label: "DS-03 · Reglas de Oro", href: "#ds03-rules", hint: "The Maderoso Way" },
               { label: "DS-03 · Button", href: "#ds03-button", hint: "Primary/Secondary/Ghost/Destructive" },
@@ -136,6 +144,10 @@ export default function FoundationsDS01() {
               { label: "DS-03 · Avatar", href: "#ds03-avatar", hint: "Equipo / asignaciones" },
               { label: "DS-03 · Tabs", href: "#ds03-tabs", hint: "Lista/Kanban/Calendario" },
               { label: "DS-03 · Tooltip", href: "#ds03-tooltip", hint: "Micro-ayuda" },
+              { label: "DS-03 · Rich Text Editor", href: "#ds03-richtext", hint: "Toolbar + rt styles" },
+              { label: "DS-03 · Date Range Picker", href: "#ds03-daterange", hint: "Popover + repeat" },
+              { label: "DS-03 · Mentions Input", href: "#ds03-mentions", hint: "@ menciones + dropdown" },
+              { label: "DS-03 · Progress Bar", href: "#ds03-progress", hint: "Track + % label" },
 
               { label: "DS-04 · Task Row (List View)", href: "#ds04-row", hint: "Inventario de tareas / listas" },
               { label: "DS-04 · Task Card (Kanban)", href: "#ds04-card", hint: "Hoja de viajero / estaciones" },
@@ -144,9 +156,12 @@ export default function FoundationsDS01() {
               { label: "DS-05 · Base Modal", href: "#ds05-modal", hint: "Confirmaciones / formularios cortos" },
               { label: "DS-05 · Base Drawer", href: "#ds05-drawer", hint: "Detail Workspace (420/600)" },
               { label: "DS-05 · Command Palette", href: "#ds05-cmdk", hint: "Ctrl+K" },
+              { label: "DS-05 · Quick Add", href: "#ds05-quickadd", hint: "Textarea con tokens" },
               { label: "DS-05 · Toast / Snackbar", href: "#ds05-toast", hint: "Feedback async" },
 
               { label: "DS-06 · Icon Set", href: "#ds06-icons", hint: "Outline 16/20/24 + inventario mínimo" },
+              { label: "DS-06 · New Icons", href: "#ds06-new-icons", hint: "repeat/lock/link-break/..." },
+              { label: "DS-06 · System Banner", href: "#ds06-banner", hint: "offline/syncing/error" },
               { label: "DS-06 · Status System", href: "#ds06-status", hint: "Estado de dominio + prioridades" },
             ]}
           />
@@ -451,6 +466,33 @@ export default function FoundationsDS01() {
             </div>
           </Section>
 
+          <Section
+            id="ds02-sidebar"
+            title="DS-02 · Sidebar Nav"
+            subtitle="Sidebar expandida con selector de workspace y accesos fijos."
+          >
+            <div className="rounded-ds-lg border border-border-subtle bg-surface-2 p-ds-16">
+              <div className="h-[360px] overflow-hidden rounded-ds-md border border-border-default bg-surface-1">
+                <SidebarNav />
+              </div>
+            </div>
+          </Section>
+
+          <Section
+            id="ds02-settings"
+            title="DS-02 · Settings Shell"
+            subtitle="Estructura 240px nav + content para pantallas de ajustes."
+          >
+            <SettingsShell>
+              <div className="grid gap-ds-8">
+                <div className="text-body-sm text-text-primary">Contenido de ejemplo</div>
+                <div className="text-body-sm text-text-secondary">
+                  Aquí renderizas formularios o listas según la sección activa.
+                </div>
+              </div>
+            </SettingsShell>
+          </Section>
+
           {/* ===DS-03 Components Library=== */}
           <Section
             id="ds03-rules"
@@ -612,6 +654,36 @@ export default function FoundationsDS01() {
             </div>
           </Section>
 
+          <Section id="ds03-richtext" title="K) Rich Text Editor" subtitle="Toolbar minima + estilos rt.">
+            <DSRichTextEditor />
+          </Section>
+
+          <Section id="ds03-daterange" title="L) Date Range Picker" subtitle="Rango + hora + repeticion.">
+            <div className="flex flex-wrap items-center gap-ds-16">
+              <DSDateRangePicker />
+            </div>
+          </Section>
+
+          <Section id="ds03-mentions" title="M) Mentions Input" subtitle="@ menciones con dropdown.">
+            <DSMentionsInput
+              placeholder="Ej: Revisar @CarpinteroA hoy #Mesa"
+              items={[
+                { id: "u1", name: "Carpintero A" },
+                { id: "u2", name: "Operario B" },
+                { id: "u3", name: "PM Studio" },
+                { id: "u4", name: "Calidad" },
+                { id: "u5", name: "Logistica" },
+              ]}
+            />
+          </Section>
+
+          <Section id="ds03-progress" title="N) Progress Bar" subtitle="Track + porcentaje.">
+            <div className="grid gap-ds-16 md:grid-cols-2">
+              <DSProgressBar value={24} />
+              <DSProgressBar value={68} />
+            </div>
+          </Section>
+
           {/* ===== DS-04 Components: Task ===== */}
           <Section
             id="ds04-row"
@@ -660,6 +732,10 @@ export default function FoundationsDS01() {
             <DS05CommandDemo />
           </Section>
 
+          <Section id="ds05-quickadd" title="DS-05 - Quick Add" subtitle="Captura rapida con tokens visuales.">
+            <DS05QuickAddDemo />
+          </Section>
+
           <Section id="ds05-toast" title="DS-05 · Toast / Snackbar" subtitle="Feedback asíncrono: success/error/warning/info con color bar.">
             <DS05ToastDemo />
           </Section>
@@ -667,6 +743,14 @@ export default function FoundationsDS01() {
           {/* ===DS-06 Icons/Status=== */}
           <Section id="ds06-icons" title="DS-06 · Icons + Toolset" subtitle="Outline consistente, stroke constante, tamaños 16/20/24.">
             <DS06IconsDemo />
+          </Section>
+
+          <Section id="ds06-new-icons" title="DS-06 - New Icons" subtitle="Nuevos simbolos y tamanos 16/20/24.">
+            <DS06NewIconsDemo />
+          </Section>
+
+          <Section id="ds06-banner" title="DS-06 - System Banner" subtitle="Estados globales: offline/syncing/error.">
+            <DS06BannerDemo />
           </Section>
 
           <Section id="ds06-status" title="DS-06 · Status System" subtitle="Estados de dominio para obra/taller + prioridad. Un lenguaje visual unificado.">
@@ -728,6 +812,9 @@ function TaskRowCatalogDemo() {
   const [showId, setShowId] = useState(true);
   const [showDrag, setShowDrag] = useState(true);
   const [isBlocked, setIsBlocked] = useState(false);
+  const [dependencyBlocked, setDependencyBlocked] = useState(false);
+  const [isRecurring, setIsRecurring] = useState(false);
+  const [priority, setPriority] = useState<"" | "P1" | "P2" | "P3" | "P4">("");
   const [hasSubtasks, setHasSubtasks] = useState(true);
   const [alternate, setAlternate] = useState(true);
 
@@ -772,12 +859,34 @@ function TaskRowCatalogDemo() {
             Is Blocked
           </label>
           <label className="flex items-center gap-ds-12 text-body-sm text-text-secondary">
+            <input type="checkbox" checked={dependencyBlocked} onChange={(e) => setDependencyBlocked(e.target.checked)} />
+            Dependency Blocked
+          </label>
+          <label className="flex items-center gap-ds-12 text-body-sm text-text-secondary">
+            <input type="checkbox" checked={isRecurring} onChange={(e) => setIsRecurring(e.target.checked)} />
+            Recurring
+          </label>
+          <label className="flex items-center gap-ds-12 text-body-sm text-text-secondary">
             <input type="checkbox" checked={hasSubtasks} onChange={(e) => setHasSubtasks(e.target.checked)} />
             Has Subtasks
           </label>
           <label className="flex items-center gap-ds-12 text-body-sm text-text-secondary">
             <input type="checkbox" checked={alternate} onChange={(e) => setAlternate(e.target.checked)} />
             Alternar bg neutral/900
+          </label>
+          <label className="flex items-center gap-ds-12 text-body-sm text-text-secondary">
+            <span>Priority</span>
+            <select
+              className="rounded-ds-md border border-border-default bg-surface-2 px-ds-8 py-[4px] text-body-sm text-text-primary"
+              value={priority}
+              onChange={(e) => setPriority(e.target.value as any)}
+            >
+              <option value="">Sin prioridad</option>
+              <option value="P1">P1</option>
+              <option value="P2">P2</option>
+              <option value="P3">P3</option>
+              <option value="P4">P4</option>
+            </select>
           </label>
         </div>
       </div>
@@ -790,6 +899,9 @@ function TaskRowCatalogDemo() {
           showDragHandle={showDrag}
           showId={showId}
           isBlocked={isBlocked}
+          dependencyBlocked={dependencyBlocked}
+          isRecurring={isRecurring}
+          priority={priority || undefined}
           checked={checked}
           onCheckedChange={setChecked}
           taskId="#MAD-204"
@@ -854,12 +966,19 @@ function TaskRowCatalogDemo() {
 
 function TaskCardCatalogDemo() {
   const [state, setState] = useState<TaskCardState>("default");
+  const [variant, setVariant] = useState<"default" | "expanded">("default");
 
   const [showId, setShowId] = useState(true);
   const [showCover, setShowCover] = useState(true);
   const [urgent, setUrgent] = useState(true);
   const [isBlocked, setIsBlocked] = useState(false);
   const [hasSubtasks, setHasSubtasks] = useState(true);
+  const customFields = [
+    { k: "Cliente", v: "Casa Lomas" },
+    { k: "Material", v: "Nogal" },
+    { k: "Entrega", v: "05/04" },
+    { k: "Costo", v: "$ 12,300" },
+  ];
 
   return (
     <div className="grid gap-ds-16">
@@ -906,6 +1025,17 @@ function TaskCardCatalogDemo() {
             <input type="checkbox" checked={hasSubtasks} onChange={(e) => setHasSubtasks(e.target.checked)} />
             Has Subtasks
           </label>
+          <label className="flex items-center gap-ds-12 text-body-sm text-text-secondary">
+            <span>Variant</span>
+            <select
+              className="rounded-ds-md border border-border-default bg-surface-2 px-ds-8 py-[4px] text-body-sm text-text-primary"
+              value={variant}
+              onChange={(e) => setVariant(e.target.value as any)}
+            >
+              <option value="default">default</option>
+              <option value="expanded">expanded</option>
+            </select>
+          </label>
         </div>
       </div>
 
@@ -917,6 +1047,8 @@ function TaskCardCatalogDemo() {
           orderId="#ORD-88"
           urgent={urgent}
           isBlocked={isBlocked}
+          variant={variant}
+          customFields={customFields}
           showCoverImage={showCover}
           coverLabel="Plano: Mesa comedor"
           tags={[
@@ -1137,6 +1269,33 @@ function DS05CommandDemo() {
   );
 }
 
+function DS05QuickAddDemo() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const isJ = e.key.toLowerCase() === "j";
+      if ((e.ctrlKey || e.metaKey) && isJ) {
+        e.preventDefault();
+        setOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <div className="grid gap-ds-12">
+      <div className="flex flex-wrap items-center gap-ds-12">
+        <Button variant="primary" onClick={() => setOpen(true)}>Abrir Quick Add</Button>
+        <span className="text-body-sm text-text-secondary">Atajo: Ctrl+J / Cmd+J</span>
+      </div>
+
+      <QuickAddModal open={open} onClose={() => setOpen(false)} />
+    </div>
+  );
+}
+
 function DS05ToastDemo() {
   const { push } = useToast();
 
@@ -1310,6 +1469,48 @@ function DS06IconsDemo() {
           "Aunque uses librería externa, mantén un wrapper `DSIcon` para no acoplar el UI a un vendor.",
         ]}
       />
+    </div>
+  );
+}
+
+function DS06NewIconsDemo() {
+  const sizes = [16, 20, 24] as const;
+  const icons: Array<[string, any]> = [
+    ["Repeat", "repeat"],
+    ["Lock", "lock"],
+    ["Link Break", "link-break"],
+    ["Inbox", "inbox"],
+    ["Copy", "copy"],
+    ["Flag", "flag"],
+    ["Matrix", "matrix"],
+    ["History", "history"],
+  ];
+
+  return (
+    <div className="grid gap-ds-12 md:grid-cols-2">
+      {icons.map(([label, name]) => (
+        <div key={name} className="rounded-ds-lg border border-border-subtle bg-surface-2 p-ds-16">
+          <div className="text-body-sm text-text-primary">{label}</div>
+          <div className="mt-ds-8 flex items-center gap-ds-12">
+            {sizes.map((s) => (
+              <div key={s} className="rounded-ds-md border border-border-default bg-surface-1 p-ds-8">
+                <DSIcon name={name} size={s} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-ds-8 font-mono text-caption text-text-muted">{name}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DS06BannerDemo() {
+  return (
+    <div className="grid gap-ds-12">
+      <SystemBanner variant="offline" onClose={() => {}} />
+      <SystemBanner variant="syncing" onClose={() => {}} />
+      <SystemBanner variant="error" onRetry={() => {}} onClose={() => {}} />
     </div>
   );
 }

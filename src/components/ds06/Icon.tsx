@@ -13,11 +13,20 @@ type IconName =
   | "close"
   | "edit"
   | "trash"
+  | "more"
   | "more-horizontal"
   | "chevron-down"
   | "chevron-right"
   | "chevron-left"
   | "filter"
+  | "repeat"
+  | "lock"
+  | "link-break"
+  | "inbox"
+  | "copy"
+  | "flag"
+  | "matrix"
+  | "history"
   // Domain Specific
   | "calendar"
   | "timeline"
@@ -166,6 +175,15 @@ export default function Icon(props: {
         </svg>
       );
 
+    case "more":
+      return (
+        <svg {...common}>
+          <path d="M12 5h.01" />
+          <path d="M12 12h.01" />
+          <path d="M12 19h.01" />
+        </svg>
+      );
+
     case "more-horizontal":
       return (
         <svg {...common}>
@@ -200,6 +218,86 @@ export default function Icon(props: {
       return (
         <svg {...common}>
           <path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z" />
+        </svg>
+      );
+
+    case "repeat":
+      return (
+        <svg {...common}>
+          <path d="M21 7h-9a7 7 0 0 0-7 7" />
+          <path d="M7 3h4" />
+          <path d="M3 19h9a7 7 0 0 0 7-7" />
+          <path d="M17 21h4" />
+          <path d="M21 7l-3-3" />
+          <path d="M21 7l-3 3" />
+          <path d="M3 19l3-3" />
+          <path d="M3 19l3 3" />
+        </svg>
+      );
+
+    case "lock":
+      return (
+        <svg {...common}>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          <path d="M5 11h14v10H5Z" />
+        </svg>
+      );
+
+    case "link-break":
+      return (
+        <svg {...common}>
+          <path d="M10 13a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 6l-1.5 1.5" />
+          <path d="M14 11a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6-6l1.5-1.5" />
+          <path d="M9 9l-2 2" />
+          <path d="M15 15l2-2" />
+        </svg>
+      );
+
+    case "inbox":
+      return (
+        <svg {...common}>
+          <path d="M3 12h6l2 3h2l2-3h6" />
+          <path d="M5 6h14l2 6v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7l2-6Z" />
+        </svg>
+      );
+
+    case "copy":
+      return (
+        <svg {...common}>
+          <path d="M9 9h11v12H9Z" />
+          <path d="M4 3h11v12H4Z" />
+        </svg>
+      );
+
+    case "flag":
+      return (
+        <svg {...common}>
+          <path d="M5 3v18" />
+          <path d="M5 4h12l-2 4 2 4H5" />
+        </svg>
+      );
+
+    case "matrix":
+      return (
+        <svg {...common}>
+          <path d="M5 5h3v3H5Z" />
+          <path d="M10.5 5h3v3h-3Z" />
+          <path d="M16 5h3v3h-3Z" />
+          <path d="M5 10.5h3v3H5Z" />
+          <path d="M10.5 10.5h3v3h-3Z" />
+          <path d="M16 10.5h3v3h-3Z" />
+          <path d="M5 16h3v3H5Z" />
+          <path d="M10.5 16h3v3h-3Z" />
+          <path d="M16 16h3v3h-3Z" />
+        </svg>
+      );
+
+    case "history":
+      return (
+        <svg {...common}>
+          <path d="M3 12a9 9 0 1 0 3-6.7" />
+          <path d="M3 4v4h4" />
+          <path d="M12 7v5l3 3" />
         </svg>
       );
 
