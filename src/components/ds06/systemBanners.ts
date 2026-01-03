@@ -1,3 +1,4 @@
+// Catalogo: fuente de verdad para banners. Uso: consume SYSTEM_BANNERS en UI.
 export type SystemBannerKey = "offline" | "syncing" | "error";
 
 export const SYSTEM_BANNERS: Record<SystemBannerKey, {

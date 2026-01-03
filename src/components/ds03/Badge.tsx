@@ -1,5 +1,6 @@
 import { cn } from "../../lib/cn";
 
+// Catalogo: badge de conteo. Uso: import { DSBadge } from "src/components/ds03";
 export default function Badge(props: { value: number | string; className?: string }) {
   return (
     <span

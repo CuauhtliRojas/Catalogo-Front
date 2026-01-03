@@ -9,6 +9,7 @@ import TextField from "../ds03/TextField";
 
 type Width = "default" | "extended";
 
+// Catalogo: drawer de detalle. Uso: import { BaseDrawer } from "src/components/ds05";
 export default function BaseDrawer(props: {
   open: boolean;
   onClose: () => void;
@@ -47,6 +48,7 @@ export default function BaseDrawer(props: {
 
   useEffect(() => {
     if (!open) return;
+    // Escape should close the drawer to match modal behavior.
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -56,6 +58,7 @@ export default function BaseDrawer(props: {
 
   if (!open) return null;
 
+  // Width tokens align with catalog sizes (420/600).
   const w = width === "extended" ? "w-[600px]" : "w-[420px]";
 
   return (
@@ -73,7 +76,7 @@ export default function BaseDrawer(props: {
         role="complementary"
         aria-label="Drawer"
       >
-        {/* Sticky Header */}
+        {/* Sticky Header keeps context while scrolling. */}
         <div className="sticky top-0 z-10 border-b border-neutral-700 bg-surface-1">
           <div className="px-ds-16 py-ds-12">
             <div className="flex items-center justify-between gap-ds-12">
@@ -93,7 +96,7 @@ export default function BaseDrawer(props: {
           </div>
         </div>
 
-        {/* Body scroll */}
+        {/* Body scroll contains all content blocks. */}
         <div className="h-[calc(100vh-140px)] overflow-y-auto px-ds-16 py-ds-16">
           {/* Hero */}
           <div className="rounded-ds-lg border border-border-subtle bg-surface-2 p-ds-16">

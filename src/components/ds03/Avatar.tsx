@@ -1,5 +1,6 @@
 import { cn } from "../../lib/cn";
 
+// Catalogo: avatar con iniciales o imagen. Uso: import { DSAvatar } from "src/components/ds03";
 export default function Avatar(props: {
   size?: 24 | 32 | 40;
   name: string;

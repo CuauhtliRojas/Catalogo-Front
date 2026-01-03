@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 import Avatar from "./Avatar";
 
+// Catalogo: input con menciones. Uso: import { DSMentionsInput } from "src/components/ds03";
 type MentionItem = {
   id: string;
   name: string;

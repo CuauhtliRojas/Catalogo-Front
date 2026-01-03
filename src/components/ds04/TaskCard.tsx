@@ -8,6 +8,7 @@ type TaskTag = { label: string; tone?: "neutral" | "brand" | "info" | "success" 
 
 export type TaskCardState = "default" | "hover" | "dragging";
 
+// Catalogo: card de tareas (kanban). Uso: import { TaskCard } from "src/components/ds04";
 export default function TaskCard(props: {
   title: string;
   orderId?: string;             // #ORD-88
@@ -47,10 +48,12 @@ export default function TaskCard(props: {
     widthPx = 280,
   } = props;
 
+  // Catalog-only state forcing; actual drag/hover should come from UI state.
   const isHover = forceState === "hover";
   const isDragging = forceState === "dragging";
   const visibleFields = variant === "expanded" ? customFields.slice(0, 6) : [];
 
+  // Border + shadow communicate interaction state and priority.
   const stateCls = isDragging
     ? "border-brand-500 shadow-elevation-3 rotate-[2deg] cursor-grabbing"
     : isHover

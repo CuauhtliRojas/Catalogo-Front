@@ -1,3 +1,4 @@
+// Catalogo: tabla de contenidos para navegar secciones. Uso: import Catalog from "src/components/Catalog";
 type CatalogItem = { label: string; href: string; hint?: string };
 
 export default function Catalog(props: { title?: string; items: CatalogItem[] }) {

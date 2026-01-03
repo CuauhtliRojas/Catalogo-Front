@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { cn } from "../../lib/cn";
 
+// Catalogo: editor rich text simple para notas. Uso: import { DSRichTextEditor } from "src/components/ds03";
 type ToolbarAction = "bold" | "italic" | "list" | "link";
 
 export default function RichTextEditor(props: {

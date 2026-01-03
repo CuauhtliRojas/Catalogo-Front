@@ -1,5 +1,6 @@
 import { cn } from "../../lib/cn";
 
+// Catalogo: tabs segmentados para cambiar vistas. Uso: import { DSSegmentedTabs } from "src/components/ds03";
 export default function SegmentedTabs(props: {
   value: string;
   onChange: (v: string) => void;

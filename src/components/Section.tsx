@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from "react";
 
+// Catalogo: wrapper de seccion con titulo, subtitulo y anchor id. Uso: import Section from "src/components/Section";
 export default function Section(
   props: PropsWithChildren<{ id?: string; title: string; subtitle?: string }>
 ) {

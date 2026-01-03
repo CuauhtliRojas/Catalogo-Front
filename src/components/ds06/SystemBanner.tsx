@@ -2,6 +2,7 @@ import Icon from "./Icon";
 import Button from "../ds03/Button";
 import { cn } from "../../lib/cn";
 
+// Catalogo: banner de estado global. Uso: import { SystemBanner } from "src/components/ds06";
 type Variant = "offline" | "syncing" | "error";
 
 type BannerCopy = {
@@ -11,6 +12,7 @@ type BannerCopy = {
   subtitle: string;
 };
 
+// Copy table is the single source of truth for banner content.
 const copy: Record<Variant, BannerCopy> = {
   offline: {
     tone: "warning",
@@ -40,6 +42,7 @@ export default function SystemBanner(props: {
   const { variant, onRetry, onClose } = props;
   const { tone, icon, title, subtitle } = copy[variant];
 
+  // Color bar uses semantic status tokens for instant recognition.
   const barCls =
     tone === "danger"
       ? "bg-status-danger"

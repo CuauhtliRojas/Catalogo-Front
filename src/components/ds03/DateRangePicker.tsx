@@ -2,6 +2,7 @@ import { useState } from "react";
 import { cn } from "../../lib/cn";
 import Button from "./Button";
 
+// Catalogo: selector de rango con repeticion. Uso: import { DSDateRangePicker } from "src/components/ds03";
 type Repeat = "none" | "daily" | "weekly";
 
 type PickerValue = {

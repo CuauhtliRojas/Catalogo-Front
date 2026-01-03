@@ -1,5 +1,6 @@
 import { cn } from "../../lib/cn";
 
+// Catalogo: chip para estado/etiqueta. Uso: import { DSChip } from "src/components/ds03";
 type ChipKind = "status" | "priority" | "tag";
 type Status = "todo" | "in-progress" | "done" | "blocked";
 type Priority = "high" | "medium" | "low";

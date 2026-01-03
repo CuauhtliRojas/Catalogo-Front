@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+// Catalogo: toggle de tema para probar tokens. Uso: import ThemeToggle from "src/components/ThemeToggle";
 type Theme = "dark" | "light";
 
 export default function ThemeToggle() {

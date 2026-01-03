@@ -1,3 +1,4 @@
+// Catalogo: mapeos de estado/prioridad. Uso: consume TASK_STATUS/PRIORITY en UI.
 export type Tone = "neutral" | "info" | "success" | "warning" | "danger" | "brand";
 
 export type TaskStatusKey = "todo" | "in_corte" | "in_armado" | "done" | "blocked";

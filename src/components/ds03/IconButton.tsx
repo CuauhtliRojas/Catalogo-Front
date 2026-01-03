@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
+// Catalogo: boton de icono para toolbars. Uso: import { DSIconButton } from "src/components/ds03";
 type Size = "sm" | "md";
 type ForceState = "default" | "hover" | "pressed" | "disabled";
 

@@ -1,6 +1,7 @@
 import { cn } from "../../lib/cn";
 import Icon from "./Icon";
 
+// Catalogo: input binario. Uso: import { DSCheckbox } from "src/components/ds03";
 export default function Checkbox(props: {
   label?: string;
   checked: boolean;

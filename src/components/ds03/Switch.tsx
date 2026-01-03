@@ -1,5 +1,6 @@
 import { cn } from "../../lib/cn";
 
+// Catalogo: switch binario para preferencias. Uso: import { DSSwitch } from "src/components/ds03";
 export default function Switch(props: {
   label?: string;
   value: boolean;

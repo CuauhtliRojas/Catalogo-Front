@@ -1,3 +1,4 @@
+// Catalogo: exports de atoms DS-03. Uso: import { DSButton } from "src/components/ds03";
 export { default as DSButton } from "./Button";
 export { default as DSIconButton } from "./IconButton";
 export { default as DSTextField } from "./TextField";

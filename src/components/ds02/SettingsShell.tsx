@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { cn } from "../../lib/cn";
 
+// Catalogo: layout de ajustes con nav lateral y contenido. Uso: import SettingsShell from "src/components/ds02/SettingsShell";
 type SettingsKey = "users" | "billing" | "integrations";
 
 type SettingsItem = {
@@ -8,6 +9,7 @@ type SettingsItem = {
   label: string;
 };
 
+// Minimal settings shell: left nav, right content area.
 const items: SettingsItem[] = [
   { key: "users", label: "Usuarios" },
   { key: "billing", label: "Facturacion" },
@@ -23,6 +25,7 @@ export default function SettingsShell(props: PropsWithChildren<{
 
   return (
     <div className={cn("grid grid-cols-[240px_1fr] gap-ds-24", className)}>
+      {/* Navigation list uses brand highlight to match DS tokens. */}
       <nav className="grid gap-ds-8">
         {items.map((item) => {
           const isActive = item.key === active;

@@ -1,5 +1,6 @@
 import { cn } from "../../lib/cn";
 
+// Catalogo: input base con estados forzados. Uso: import { DSTextField } from "src/components/ds03";
 type ForceState = "default" | "focus" | "error" | "disabled";
 
 export default function TextField(props: {
@@ -23,6 +24,7 @@ export default function TextField(props: {
     forceState = "default",
   } = props;
 
+  // Catalog-only state forcing keeps examples deterministic.
   const disabled = forceState === "disabled";
   const isError = forceState === "error" || Boolean(errorText);
   const isFocus = forceState === "focus";

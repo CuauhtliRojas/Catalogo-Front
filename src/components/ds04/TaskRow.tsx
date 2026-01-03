@@ -9,6 +9,7 @@ type TaskTag = { label: string; tone?: "neutral" | "brand" | "info" | "success" 
 
 export type TaskRowState = "default" | "hover" | "selected" | "completed";
 
+// Catalogo: fila de tareas (lista). Uso: import { TaskRow } from "src/components/ds04";
 export default function TaskRow(props: {
   title: string;
   subtitle?: string;
@@ -53,6 +54,7 @@ export default function TaskRow(props: {
     alternate = false,
   } = props;
 
+  // Catalog-only state forcing; app state should drive these props instead.
   const isCompleted = forceState === "completed";
   const isSelected = forceState === "selected";
   const isHover = forceState === "hover";
@@ -62,6 +64,7 @@ export default function TaskRow(props: {
 
   const baseBg = alternate ? "bg-neutral-900" : "bg-transparent";
 
+  // Visual priority is communicated through the left border.
   const stateCls = isSelected
     ? "bg-brand-500/10"
     : isHover
